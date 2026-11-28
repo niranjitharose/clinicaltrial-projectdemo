@@ -98,3 +98,14 @@ of finding is carried forward and tagged "From memory".
 * Demo data is synthetic. The ingestion module for the real ClinicalTrials.gov and PubMed APIs is not part of this mini model.
 * Publication checks use abstracts and outcome lists only, not full text.
 * Outcome matching is keyword-based. Semantic (embedding) matching with sentence-transformers and pgvector is the planned upgrade.
+
+## Deploy a live demo
+
+The root `Dockerfile` builds the React site and serves it together with FastAPI, so one web service can host the full demo.
+
+1. In Render, choose **New → Web Service** and connect this GitHub repository.
+2. Leave **Root Directory** blank. Set **Language** to **Docker** and choose the **Free** instance for a classroom demo.
+3. Deploy. Render builds from the root `Dockerfile`; no separate build or start command is needed.
+4. When deployment finishes, open the `onrender.com` URL and share it with your mentor.
+
+The free service can sleep after 15 minutes without visits, and its local SQLite file is temporary. This means the first visit after idle may take about a minute, and saved review decisions can reset after a restart or sleep. The synthetic trial data is recreated on startup.
