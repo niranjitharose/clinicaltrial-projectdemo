@@ -5,7 +5,7 @@ It compares what a trial **registered** with what was **published**, explains wh
 and lets a human reviewer confirm each finding. Reviewer decisions are saved and change later runs.
 
 > The trials in this demo are **synthetic (fictional)**, shaped like ClinicalTrials.gov and PubMed records.
-> Findings are flags for human review, never proof of misconduct.
+> Findings are flags for human review, never proof of misconduct. 
 
 ## Stack
 | Part | Technology |
@@ -35,27 +35,11 @@ npm.cmd install
 npm.cmd run dev
 ```
 Open http://localhost:5173
-
-### Optional: local language model for the AI analysis
-Install Ollama (free), then `ollama pull llama3.2`. RegiTrace detects it automatically.
-Without it the AI analysis is still produced from built-in explanation templates. The sidebar shows which is used.
-Environment variables: `REGITRACE_MODEL` (default `llama3.2`), `REGITRACE_LLM=off` to disable.
-
 ### Test the core logic without the web server
 ```bash
 cd backend
 python test_core.py
 ```
-
-## How the six features map to the code
-| Feature | Where |
-|---|---|
-| 1. Dashboard | `frontend/src/pages/Dashboard.jsx`, `GET /api/stats` |
-| 2. Trial investigation | `pages/Investigate.jsx`, `GET /api/trials`, `GET /api/trials/{id}`, `POST /api/trials/{id}/audit` |
-| 3. Outcome comparison | `compare_outcomes()` in `backend/agents.py`, "Outcome comparison" tab |
-| 4. AI analysis | `build_analysis()` in `agents.py` (+ `llm.py`), "AI analysis" tab |
-| 5. Review section | `ReviewControls` in `components/ui.jsx`, `pages/ReviewQueue.jsx`, `POST /api/findings/{id}/review` |
-| 6. Memory | `reviews` table, `get_memory()` in `db.py`, `merge_findings()` in `agents.py`, `pages/Memory.jsx` |
 
 ## The workflow (LangGraph, `backend/graph.py`)
 ```
@@ -84,15 +68,6 @@ of finding is carried forward and tagged "From memory".
 * **Trial investigation** has a search bar and filters for research area, status, risk, publication and review state. Each trial has a **Review history** tab, and **Memory and history** shows all decisions.
 * No paid API keys are needed. Everything runs on bundled demo data. If Ollama is not running, explanations are rule-based. "Open in ClinicalTrials.gov" is a link; real registry import is not included.
 * All analyses are illustrative and are not clinical or research-misconduct determinations.
-
-## Suggested demo for your guide
-1. **Dashboard**: show 32 trials total, 12 checked, and 20 not yet audited.
-2. Open one of the unchecked DEMO-0013–DEMO-0032 trials and run its audit to show the count changing.
-3. **Outcome comparison**: the HbA1c outcome in DEMO-0001 was registered at week 24 but reported at 12 weeks.
-4. **Findings**: show serious adverse events missing from the abstract and an outcome amended after the start.
-5. **AI analysis** and **Agent activity**: show which agents ran, which were skipped and why.
-6. **Review queue**: mark DEMO-0003's "Sponsor has a poor reporting history" as *false positive*.
-7. **Memory**: show the saved rule, then re-run audits with memory and compare a later finding.
 
 ## Limits (be upfront about these)
 * Demo data is synthetic. The ingestion module for the real ClinicalTrials.gov and PubMed APIs is not part of this mini model.
