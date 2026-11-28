@@ -5,7 +5,7 @@ It compares what a trial **registered** with what was **published**, explains wh
 and lets a human reviewer confirm each finding. Reviewer decisions are saved and change later runs.
 
 > The trials in this demo are **synthetic (fictional)**, shaped like ClinicalTrials.gov and PubMed records.
-> Findings are flags for human review, never proof of misconduct.
+> Findings are flags for human review, never proof of misconduct. 
 
 ## Stack
 | Part | Technology |
