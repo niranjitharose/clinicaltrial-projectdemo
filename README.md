@@ -69,7 +69,7 @@ of finding is carried forward and tagged "From memory".
 * No paid API keys are needed. Everything runs on bundled demo data. If Ollama is not running, explanations are rule-based. "Open in ClinicalTrials.gov" is a link; real registry import is not included.
 * All analyses are illustrative and are not clinical or research-misconduct determinations.
 
-## Limits (be upfront about these)
+## Limits 
 * Demo data is synthetic. The ingestion module for the real ClinicalTrials.gov and PubMed APIs is not part of this mini model.
 * Publication checks use abstracts and outcome lists only, not full text.
 * Outcome matching is keyword-based. Semantic (embedding) matching with sentence-transformers and pgvector is the planned upgrade.
