@@ -7,7 +7,7 @@ and lets a human reviewer confirm each finding. Reviewer decisions are saved and
 > The trials in this demo are **synthetic (fictional)**, shaped like ClinicalTrials.gov and PubMed records.
 > Findings are flags for human review, never proof of misconduct. 
 
-## Stack
+## Stack 
 | Part | Technology |
 |---|---|
 | Front end | React + Vite |
